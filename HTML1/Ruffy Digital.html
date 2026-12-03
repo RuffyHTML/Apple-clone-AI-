@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruffy Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030308;--card:#0a0a16;--line:#1b1b33;--tx:#f4f4fb;--mut:#9a9ab8;--p:#8b2bff;--b:#2a7bff;--grad:linear-gradient(90deg,#8b2bff,#2a7bff);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Montserrat',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 0% 0%,rgba(139,43,255,.28),transparent),radial-gradient(600px 400px at 100% 100%,rgba(42,123,255,.28),transparent);pointer-events:none;z-index:-1}
+h1,h2,h3,.logo{font-family:'Orbitron',system-ui,sans-serif;letter-spacing:.04em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(3,3,8,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .logo{font-weight:900;font-style:italic}
+nav .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav div{display:flex;gap:20px;font-size:.85rem}
+nav a{color:var(--mut);text-decoration:none;transition:color .2s}
+nav a:hover{color:#fff}
+section{max-width:1050px;margin:0 auto;padding:80px 5vw}
+.hero{text-align:center;padding-top:60px}
+.ring{width:min(320px,70vw);aspect-ratio:1;margin:0 auto 28px;border-radius:50%;padding:3px;background:var(--grad);box-shadow:0 0 50px rgba(139,43,255,.45),0 0 90px rgba(42,123,255,.3);animation:glow 4s ease-in-out infinite alternate}
+.ring div{width:100%;height:100%;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.ring svg{width:55%}
+@keyframes glow{to{box-shadow:0 0 70px rgba(42,123,255,.55),0 0 110px rgba(139,43,255,.35)}}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);margin:0;font-weight:900;font-style:italic;line-height:1.1}
+h1 span{display:block;font-size:.6em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin-top:18px;letter-spacing:.35em;font-size:.8rem;color:var(--mut);font-weight:300}
+.tag i{color:var(--p);font-style:normal;margin:0 .6em}
+.btns{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem;border:1px solid var(--line);color:var(--tx);transition:transform .2s,box-shadow .2s}
+.btn.pri{background:var(--grad);border:0}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(139,43,255,.4)}
+h2{font-size:1.7rem;margin:0 0 8px;font-weight:700}
+h2::after{content:"";display:block;width:60px;height:3px;background:var(--grad);margin-top:10px;border-radius:2px}
+.lead{color:var(--mut);max-width:640px;margin:18px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--p);transform:translateY(-4px)}
+.card h3{margin:0 0 10px;font-size:1.05rem}
+.card p{margin:0;color:var(--mut);font-size:.9rem}
+.card a{color:#7fb0ff;text-decoration:none;font-size:.88rem;display:inline-block;margin-top:12px}
+.chip{display:inline-block;font-size:.7rem;padding:3px 10px;border-radius:999px;background:rgba(139,43,255,.15);color:#c9a2ff;margin:14px 6px 0 0}
+.chips span{display:inline-block;padding:9px 18px;margin:0 10px 10px 0;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.88rem}
+.chips span:hover{border-color:var(--b)}
+.stat{font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.join{text-align:center;background:var(--card);border:1px solid var(--p);border-radius:20px;padding:44px 6vw;box-shadow:0 0 40px rgba(139,43,255,.25)}.join h2::after{margin:10px auto 0}.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}.badges span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:rgba(139,43,255,.18);border:1px solid var(--p);color:#d8bbff}.join h2{font-size:clamp(1.4rem,4.5vw,2.2rem)}.join .lead{margin:18px auto 28px}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:40px 5vw 60px;border-top:1px solid var(--line)}
+@media(max-width:600px){nav div{gap:12px;font-size:.75rem}}
+</style>
+</head>
+<body>
+<nav><div class="logo">RUFFY <span>DIGITAL</span></div><div><a href="#about">Über mich</a><a href="#projekte">Projekte</a><a href="#tech">Tech</a><a href="#community">Gratis-Kurs</a><a href="https://discord.gg/k2G5hSr7Fu" target="_blank" rel="noopener" style="color:#fff">Discord ↗</a></div></nav>
+
+<section class="hero">
+<div class="ring"><div>
+<svg viewBox="0 0 120 120" aria-label="Ruffy Digital Logo"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8b2bff"/><stop offset="1" stop-color="#2a7bff"/></linearGradient></defs>
+<path d="M30 20h50a22 22 0 0 1 0 44H60l34 36H70L44 70v30H30z" fill="#fff"/>
+<path d="M14 78C34 52 64 40 108 32 66 46 44 58 14 78z" fill="url(#g)"/></svg>
+</div></div>
+<h1>RUFFY<span>DIGITAL</span></h1>
+<div class="tag">CODE<i>•</i>CREATE<i>•</i>INSPIRE</div>
+<div class="btns"><a class="btn pri" href="https://discord.gg/k2G5hSr7Fu" target="_blank" rel="noopener">Discord beitreten</a><a class="btn" href="#projekte">Meine Projekte</a><a class="btn" href="https://github.com/RuffyHTML" target="_blank" rel="noopener">GitHub</a></div>
+</section>
+
+<section id="community">
+<div class="join">
+<div class="badges"><span>2 Wochen</span><span>100 % kostenlos</span><span>Auf Anfrage</span></div>
+<h2>Baue deine eigene Website – in nur 2 Wochen</h2>
+<p class="lead">Du startest bei null und hast nach zwei Wochen deine eigene fertige Website online. Kostenlos, Schritt für Schritt und mit Hilfe direkt auf unserem Discord. Der Zugang läuft auf Anfrage: Tritt unserem Discord bei und schreib uns dort, dass du dabei sein möchtest.</p>
+<a class="btn pri" href="https://discord.gg/k2G5hSr7Fu" target="_blank" rel="noopener">Auf Discord anfragen</a>
+</div>
+</section>
+
+<section id="about">
+<h2>Über mich</h2>
+<p class="lead">Hi, ich bin Ruffy! Ich bin sehr technikinteressiert, richte schon eigene Linux-Server ein und baue am liebsten Dinge, die man anfassen, spielen oder benutzen kann – von Websites über Minecraft-Mods bis zu Hardware mit LEDs.</p>
+<div class="grid">
+<div class="card"><div class="stat">Linux</div><p>Eigene Server aufsetzen – inklusive lokalem Setup zur Bildgenerierung.</p></div>
+<div class="card"><div class="stat">Minecraft</div><p>Ingame-Name: RuffyPLT. Eigener Server, Plugins und eigene Mods.</p></div>
+<div class="card"><div class="stat">Hardware</div><p>Arduino, ESP8266 und LED-Matrizen für eigene Gadgets.</p></div>
+</div>
+</section>
+
+<section id="projekte">
+<h2>Projekte</h2>
+<p class="lead">Woran ich gerade baue und was schon läuft.</p>
+<div class="grid">
+<div class="card"><h3>Chatcord – Discord-Klon</h3><p>Eine Chat-App als Website: Accounts, eigene Server, Rollen, Direktnachrichten, Freunde, Profilbild-Upload und Voice-Chat. Gedacht für Freunde.</p><span class="chip">HTML</span><span class="chip">Chat</span><br><a href="https://visionary-khapse-2eabab.netlify.app/" target="_blank" rel="noopener">Live ansehen →</a></div>
+<div class="card"><h3>Mini-Arcade</h3><p>Ein Arcade-Gerät mit Spielmenü (Snake, Tetris, Auto-Spiel), nun mit WeMos D1 (ESP8266). Die LED-Matrix lässt sich über eine Website steuern – mit Pixel-Zeichnen, Text, Wetter-Anzeige und Dashboard mit Uhrzeit.</p><span class="chip">ESP8266</span><span class="chip">FlexiPixel RGB</span></div>
+<div class="card"><h3>Fabric-Mod: Resource Packs</h3><p>Eine Mod, mit der man im Spiel Resource Packs direkt von Modrinth herunterladen kann – mit GUI, Suche, Vorschaubildern, Beliebt-Liste und Sprachauswahl (Deutsch/Englisch).</p><span class="chip">Java</span><span class="chip">Fabric</span><span class="chip">IntelliJ</span></div>
+<div class="card"><h3>Minecraft-Server</h3><p>Eigener Server mit LuckPerms, TAB und InteractionVisualizer – inklusive Crafting-Table, der Items behält.</p><span class="chip">Plugins</span></div>
+</div>
+</section>
+
+<section id="tech">
+<h2>Tech &amp; Tools</h2>
+<p class="lead">Womit ich täglich arbeite.</p>
+<div class="chips"><span>Linux-Server</span><span>HTML / Web</span><span>Java (Fabric)</span><span>Arduino / C++</span><span>ESP8266</span><span>IntelliJ</span><span>Discord</span><span>GitHub / GitLab</span><span>Lokale Bildgenerierung</span><span>Modrinth</span></div>
+</section>
+
+<section id="kontakt">
+<h2>Links</h2>
+<p class="lead">Hier findest du mich.</p>
+<div class="grid">
+<div class="card"><h3>GitHub</h3><p>RuffyHTML</p><a href="https://github.com/RuffyHTML" target="_blank" rel="noopener">github.com/RuffyHTML →</a></div>
+<div class="card"><h3>Minecraft</h3><p>Ingame-Name: RuffyPLT</p></div>
+<div class="card"><h3>Discord</h3><p>Unsere Community</p><a href="https://discord.gg/k2G5hSr7Fu" target="_blank" rel="noopener">Server beitreten →</a></div>
+</div>
+</section>
+
+<footer>© 2026 Ruffy Digital · CODE • CREATE • INSPIRE</footer>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Need for Speed Unbound – Fan-Garage</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efeadc;--ink:#14110f;--card:#fffdf5;--y:#d9f200;--p:#ff2e8a;--c:#00c2e0;--hd:'Anton','Impact',sans-serif;--mk:'Permanent Marker','Comic Sans MS',cursive;--bd:'Barlow Condensed','Arial Narrow',sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0b12;--ink:#f3efe2;--card:#191622}}
+:root[data-theme="dark"]{--bg:#0d0b12;--ink:#f3efe2;--card:#191622}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.25rem/1.35 var(--bd);background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1.2px,transparent 1.6px);background-size:9px 9px;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+.hero{position:relative;min-height:100svh;min-height:max(100svh,560px);overflow:hidden;border-bottom:6px solid var(--ink)}
+.hero::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 62% 58%,color-mix(in srgb,var(--ink) 11%,transparent) 0 1.4deg,transparent 1.4deg 7deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#hc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.title{position:absolute;left:clamp(14px,4vw,60px);top:clamp(20px,6vh,70px);pointer-events:none;max-width:90%}
+.title h1{margin:0;font:400 clamp(3.4rem,13vw,10.5rem)/.86 var(--hd);text-transform:uppercase;text-shadow:5px 4px 0 var(--c),-3px -2px 0 var(--p);transform:rotate(-2deg);animation:slam .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes slam{from{transform:rotate(-9deg) scale(2.2);opacity:0}}
+.title h1 span{display:block;font:400 clamp(3rem,11vw,8.6rem)/.9 var(--mk);text-transform:none;color:var(--p);text-shadow:4px 4px 0 var(--ink);margin:-.12em 0 0 .35em;transform:rotate(-4deg);animation:slam .6s .25s cubic-bezier(.2,1.6,.4,1) both}
+.title p{max-width:22ch;font-size:1.5rem;font-weight:700;background:var(--y);color:#14110f;display:inline-block;padding:.2em .6em;margin:1.2em 0 0;transform:rotate(1.5deg);box-shadow:4px 4px 0 var(--ink)}
+.garage{position:absolute;left:clamp(14px,4vw,60px);bottom:clamp(18px,4vh,40px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.garage b{font:400 1.5rem var(--mk);transform:rotate(-3deg)}
+.sw{width:44px;height:44px;border:4px solid var(--ink);transform:rotate(calc(var(--r)*1deg));transition:transform .15s}
+.sw:hover,.sw[aria-pressed=true]{transform:rotate(0) scale(1.25);box-shadow:3px 3px 0 var(--ink)}
+.hint{position:absolute;right:clamp(14px,4vw,60px);bottom:clamp(18px,4vh,40px);font:400 1.5rem var(--mk);color:var(--p);transform:rotate(4deg);text-shadow:2px 2px 0 var(--ink)}
+.tape{background:var(--ink);color:var(--y);font:400 1.5rem var(--hd);white-space:nowrap;overflow:hidden;padding:.35em 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:2;border-block:4px solid var(--y)}
+.tape div{display:inline-block;animation:tape 24s linear infinite}
+@keyframes tape{to{transform:translateX(-50%)}}
+section{padding:clamp(50px,9vw,110px) clamp(14px,4vw,60px) 20px;max-width:1200px;margin:auto}
+h2{display:inline-block;margin:0 0 .3em;font:400 clamp(2.4rem,7vw,5rem)/1 var(--hd);text-transform:uppercase;background:var(--ink);color:var(--y);padding:.05em .3em;transform:rotate(-1.5deg)}
+.lead{max-width:60ch;margin:.4em 0 1.4em}
+.lead em{font:400 1.2em var(--mk);color:var(--p);font-style:normal}
+.stage{position:relative;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--p);background:#2a1030;aspect-ratio:16/10;max-height:72vh;width:100%;overflow:hidden;touch-action:none;user-select:none}
+#g{width:100%;height:100%;display:block}
+.hud{position:absolute;inset:0;pointer-events:none;font:400 1.6rem var(--hd);color:#fff;text-shadow:2px 2px 0 #000}
+.hud .tl{position:absolute;left:14px;top:10px}
+.hud .tr{position:absolute;right:14px;top:10px;text-align:right}
+.pips{display:flex;gap:4px;margin-top:4px;justify-content:flex-end}.pips i{width:18px;height:10px;background:#fff3;transform:skewX(-20deg)}.pips i.on{background:var(--p);box-shadow:0 0 8px var(--p)}
+.nitro{position:absolute;left:14px;bottom:14px;width:min(40%,260px);height:16px;border:3px solid #fff;transform:skewX(-20deg);background:#0006}.nitro i{display:block;height:100%;width:0;background:var(--y)}
+.pop{position:absolute;left:50%;top:40%;transform:translateX(-50%);color:var(--y);font:400 2rem var(--mk);animation:pop .9s ease-out forwards;white-space:nowrap}
+@keyframes pop{to{transform:translate(-50%,-60px) rotate(-6deg);opacity:0}}
+.ov{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#0009;color:#fff;padding:20px}
+.ov h3{margin:0;font:400 clamp(2.5rem,9vw,5.5rem)/1 var(--hd);text-shadow:4px 4px 0 var(--p);transform:rotate(-2deg)}
+.ov p{margin:0}
+.btn{border:4px solid var(--ink);background:var(--y);color:#14110f;font:400 1.6rem var(--hd);padding:.35em 1.2em;box-shadow:5px 5px 0 var(--ink);transform:rotate(-1deg);transition:transform .1s,box-shadow .1s;text-transform:uppercase;justify-self:center}
+.btn:hover{transform:rotate(1deg) translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.touch{display:none;gap:10px;margin-top:14px}.touch .btn{flex:1;padding:.6em}
+@media (pointer:coarse){.touch{display:flex}}
+.keys{margin-top:14px;font-weight:700}.keys kbd{font:400 1rem var(--hd);background:var(--ink);color:var(--bg);padding:2px 9px;margin:0 2px;transform:rotate(-3deg);display:inline-block}
+.rx{background:var(--card);border:5px solid var(--ink);padding:clamp(16px,3vw,34px);box-shadow:10px 10px 0 var(--c);transform:rotate(.6deg)}
+.track{position:relative;height:56px;border-bottom:6px dashed var(--ink);margin-bottom:22px}
+.car{position:absolute;bottom:0;left:0;width:74px;height:30px;background:var(--p);border:4px solid var(--ink);clip-path:polygon(0 100%,0 55%,22% 45%,34% 0,70% 0,82% 45%,100% 60%,100% 100%);transition:left .5s cubic-bezier(.3,1.4,.5,1)}
+.flag{position:absolute;right:0;bottom:0;width:30px;height:46px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--card) 0 50%) 0 0/15px 15px;border:3px solid var(--ink)}
+.gauge{position:relative;height:60px;border:5px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 19px,color-mix(in srgb,var(--ink) 20%,transparent) 19px 20px)}
+.zone{position:absolute;top:0;bottom:0;width:14%;background:var(--y);border-inline:4px solid var(--ink)}
+.mark{position:absolute;top:-12px;bottom:-12px;width:8px;margin-left:-4px;background:var(--p);border:3px solid var(--ink)}
+.rxrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:22px}
+#rxt{font:400 clamp(1.8rem,5vw,3rem) var(--mk);min-width:9ch}
+.heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:30px}
+.hc{background:var(--card);border:4px solid var(--ink);padding:16px;transform:rotate(var(--r));transition:transform .2s cubic-bezier(.3,1.8,.5,1);box-shadow:6px 6px 0 var(--ink)}
+.hc:nth-child(2n){margin-top:22px}
+.hc:hover{transform:rotate(0) scale(1.06) translateY(-6px)}
+.hc h3{margin:0;font:400 2rem var(--hd);text-transform:uppercase}
+.hc b{font:400 1.3rem var(--mk);color:var(--p);display:block;transform:rotate(-2deg)}
+.hc .pips{justify-content:flex-start;margin:10px 0}.hc .pips i{background:color-mix(in srgb,var(--ink) 20%,transparent);width:26px;height:12px}.hc .pips i.on{background:var(--p);box-shadow:none}
+.hc:hover .pips i.on{animation:blink .35s infinite alternate}
+@keyframes blink{to{background:var(--c)}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;margin-top:50px}
+.facts p{margin:0;border-left:8px solid var(--y);padding-left:14px}
+footer{margin-top:80px;background:var(--ink);color:var(--bg);padding:26px clamp(14px,4vw,60px);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+.hint{pointer-events:none}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.sc{grid-column:2;grid-row:1;align-self:start;position:sticky;top:9vh;height:82vh;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--p);background:#d9f200;transition:background .5s;overflow:hidden}
+.chs{grid-column:1;grid-row:1}
+#sv{width:100%;height:100%;display:block}
+.ch{min-height:88vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .3s}
+.ch.on{opacity:1}
+.ch h3{margin:0 0 .35em;font:400 clamp(2.1rem,5vw,3.8rem)/1 var(--hd);text-transform:uppercase;transform:rotate(-1.5deg)}
+.ch p{margin:0;background:var(--card);border:4px solid var(--ink);padding:14px 18px;box-shadow:6px 6px 0 var(--ink);max-width:46ch}
+.tag{font:400 1.5rem var(--mk);color:var(--p);transform:rotate(-3deg);display:inline-block;margin-bottom:4px}
+@media (max-width:800px){.story{display:block}.sc{top:0;height:40vh;z-index:3}.ch{min-height:62vh}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="hc" aria-label="3D-Auto, drehbar mit der Maus"></canvas>
+  <div class="title"><h1>Need for Speed<span>Unbound</span></h1><p>Fan-Garage mit Game-Infos und einem Rennspiel. Gas geben, Cops abhängen.</p></div>
+  <div class="garage" role="group" aria-label="Lackierung"><b>Lack:</b></div>
+  <div class="hint">klick = nitro!</div>
+</header>
+<div class="tape"><div id="tp"></div></div>
+
+<section id="story">
+  <h2>Das Game</h2>
+  <p class="lead">Scroll durch die Stadt. Die 3D-Szene wechselt mit jedem Abschnitt, <em>drück ruhig mal aufs Hero-Bild.</em></p>
+  <div class="story">
+    <div class="sc"><canvas id="sv" aria-label="3D-Szene passend zum Text"></canvas></div>
+    <div class="chs">
+      <article class="ch"><span class="tag">Offene Welt</span><h3>Lakeshore City</h3><p>Unbound spielt in der fiktiven Großstadt Lakeshore City, die stark an Chicago erinnert. Du fährst frei durch Viertel, Industriegebiete und Highways. Tagsüber trifft sich die Szene, nachts wird es ernst.</p></article>
+      <article class="ch"><span class="tag">Der Deal</span><h3>Risk &amp; Reward</h3><p>Dein Geld ist erst sicher, wenn du es in einem Safehouse einzahlst. Bis dahin sitzt dir die Polizei im Nacken. Mit jedem Rennen steigt die Heat und damit der Gewinn. Du entscheidest, wann du aufhörst.</p></article>
+      <article class="ch"><span class="tag">Illustriert</span><h3>Der Look</h3><p>Die Autos sehen echt aus, die Effekte nicht. Beim Driften, Nitro und Springen malt das Spiel Graffiti, Comic-Explosionen und Funken direkt ins Bild. Der Stil kommt aus Street Art, Comics und Anime.</p></article>
+      <article class="ch"><span class="tag">Garage</span><h3>Deine Karre</h3><p>Du tunst Motor, Fahrwerk und Reifen und gibst dem Auto mit Lack, Bodykits und Aufklebern eine eigene Handschrift. Stärkere Teile bringen dich in höhere Leistungsklassen.</p></article>
+      <article class="ch"><span class="tag">Das Finale</span><h3>The Grand</h3><p>Jede Woche endet mit einem Qualifier, nach vier Wochen folgt das Finale The Grand. Online treten bis zu 16 Fahrer gleichzeitig an, genau so viele stehen hier am Start.</p></article>
+    </div>
+  </div>
+</section>
+<section id="play">
+  <h2>Lakeshore Rush</h2>
+  <p class="lead">Die Ampeln sind Deko. Weich dem Verkehr aus, sammle <em>Nitro</em> und halt die Cops auf Abstand. Je weiter du kommst, desto höher die Heat.</p>
+  <div class="stage" id="stage">
+    <canvas id="g"></canvas>
+    <div class="hud"><div class="tl">SCORE <span id="sc">0</span></div><div class="tr">HEAT<div class="pips" id="hp"></div></div><div class="nitro"><i id="nb"></i></div></div>
+    <div class="ov" id="ov"><h3 id="ovt">Bereit?</h3><p id="ovp">Lenk mit den Pfeiltasten oder wisch über das Feld.</p><button class="btn" id="go">Send it</button></div>
+  </div>
+  <div class="touch"><button class="btn" id="nt">Nitro halten</button></div>
+  <p class="keys"><kbd>←</kbd><kbd>→</kbd> oder <kbd>A</kbd><kbd>D</kbd> lenken, <kbd>Leertaste</kbd> Nitro. Knapp vorbeifahren gibt Bonuspunkte.</p>
+</section>
+
+<section id="heat">
+  <h2>Heat Level</h2>
+  <p class="lead">In Lakeshore City zählt Risiko. Je länger du fährst, desto mehr will die Polizei von dir. <em>Hör nie auf zu fahren.</em></p>
+  <div class="heat" id="hl"></div>
+  </section>
+<section id="daten"><h2>Datenblatt</h2><div class="heat" id="fl"></div></section>
+<footer>Gebaut aus Liebe zu schlechten Reifen und lauten Auspuffen. Kein offizielles Produkt.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const T=THREE,$=s=>document.querySelector(s),R=Math.random;
+$('#tp').innerHTML=('LAKESHORE CITY /// TAG DEINE SPUR /// RISK VS REWARD /// HEAT 5 /// ').repeat(8);
+// ---------- gemeinsame 3D-Helfer ----------
+function ink(m,s){const o=new T.Mesh(m.geometry,new T.MeshBasicMaterial({color:0x000000,side:T.BackSide}));o.scale.setScalar(s||1.07);m.add(o)}
+function box(w,h,d,c,x,y,z,o){const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshToonMaterial({color:c}));m.position.set(x,y,z);if(o!==0)ink(m,o);return m}
+function makeCar(c){const g=new T.Group(),b=box(2,.6,4.2,c,0,.6,0);b.add(box(1.6,.5,2,0x15151d,0,.5,-.2,1.04));
+ const sp=box(2,.1,.5,c,0,1.15,1.9);g.add(b,sp);
+ for(const x of[-1.05,1.05])for(const z of[-1.4,1.4]){const w=new T.Mesh(new T.CylinderGeometry(.45,.45,.4,14),new T.MeshToonMaterial({color:0x222222}));w.rotation.z=Math.PI/2;w.position.set(x,.45,z);ink(w,1.1);for(const a of[0,1.57]){const k=box(.7,.44,.12,0xd9f200,0,0,0,0);k.rotation.y=a;w.add(k)}g.add(w);(g.w=g.w||[]).push(w)}
+ for(const x of[-.7,.7]){g.add(box(.4,.15,.1,0xfff2a0,x,.7,-2.12,0),box(.4,.15,.1,0xff2020,x,.7,2.12,0))}
+ g.body=b;return g}
+function rig(cv,fov){const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));const cam=new T.PerspectiveCamera(fov,1,.1,400);
+ const f=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',f);f();return{r,cam}}
+function lights(s){s.add(new T.AmbientLight(0xffffff,.65));const d=new T.DirectionalLight(0xffffff,.9);d.position.set(5,10,6);s.add(d)}
+// ---------- Hero ----------
+const H=rig($('#hc'),40),hs=new T.Scene();lights(hs);
+const hcar=makeCar(0xff2e8a);hs.add(hcar);
+const disc=new T.Mesh(new T.CylinderGeometry(5,5,.2,40),new T.MeshToonMaterial({color:0x2e2e3d}));disc.position.y=-.1;ink(disc,1.02);hs.add(disc);
+const ring=new T.Mesh(new T.TorusGeometry(5,.08,6,48),new T.MeshBasicMaterial({color:0xd9f200}));ring.rotation.x=Math.PI/2;ring.position.y=.05;hs.add(ring);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+[['#ff2e8a',-4],['#d9f200',3],['#00c2e0',-2],['#ff7a00',5],['#f3efe2',-6]].forEach(([c,r],i)=>{const b=document.createElement('button');b.className='sw';b.style.cssText=`background:${c};--r:${r}`;b.setAttribute('aria-label','Farbe '+(i+1));b.setAttribute('aria-pressed',i==0);
+ b.onclick=()=>{hcar.body.material.color.set(c);boost=.6;document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x==b))};$('.garage').append(b)});
+let boost=0,th=0,puffT=0,markT=0,hv=1,hl0=0;
+new IntersectionObserver(e=>hv=e[0].isIntersecting).observe($('.hero'));
+$('#hc').addEventListener('pointerdown',()=>boost=1.4);
+const smk=[],mks=[],sg=new T.IcosahedronGeometry(.45,0),mg=new T.BoxGeometry(.3,.02,.7),v3=new T.Vector3();
+hcar.fl=[[.65,0xff7a00,1.6,.28],[-.65,0xff7a00,1.6,.28],[.65,0xfff2a0,1,.15],[-.65,0xfff2a0,1,.15]].map(([x,c,l,r])=>{const f=new T.Mesh(new T.ConeGeometry(r,l,6),new T.MeshBasicMaterial({color:c}));f.rotation.x=Math.PI/2;f.position.set(x,.7,2.15+l/2);hcar.add(f);return f});
+function heroLoop(t){requestAnimationFrame(heroLoop);if(!hv)return;t*=.001;const dt=Math.min(t-hl0,.05);hl0=t;
+ boost=Math.max(0,boost-dt);const k=boost>0?2.3:1;th+=dt*1.4*k;
+ hcar.position.set(Math.cos(th)*3.5,0,Math.sin(th)*3.5);hcar.rotation.set(0,Math.PI-th-.7,.06);
+ hcar.w.forEach(w=>w.rotateY(dt*25*k));hcar.fl.forEach(f=>{f.visible=boost>0;f.scale.y=.7+R()*.6});hcar.updateMatrixWorld();
+ if((puffT+=dt)>(boost>0?.03:.06)){puffT=0;for(const x of[-1.05,1.05]){v3.set(x,.3,1.4);hcar.localToWorld(v3);const m=new T.Mesh(sg,new T.MeshBasicMaterial({color:R()<.3?0xff2e8a:0xf3efe2,transparent:true}));m.position.copy(v3);m.userData={l:0,v:[(R()-.5)*.8,.6+R()*.8,(R()-.5)*.8]};hs.add(m);smk.push(m)}}
+ if((markT+=dt)>.03){markT=0;for(const x of[-1.05,1.05]){v3.set(x,0,1.4);hcar.localToWorld(v3);const m=new T.Mesh(mg,new T.MeshBasicMaterial({color:0x07070a,transparent:true}));m.position.set(v3.x,.03,v3.z);m.rotation.y=hcar.rotation.y;m.userData={l:0};hs.add(m);mks.push(m)}}
+ for(let i=smk.length-1;i>=0;i--){const m=smk[i],u=m.userData;u.l+=dt;m.position.x+=u.v[0]*dt;m.position.y+=u.v[1]*dt;m.position.z+=u.v[2]*dt;m.scale.setScalar(1+u.l*2.2);m.material.opacity=1-u.l/1.1;if(u.l>1.1){hs.remove(m);m.material.dispose();smk.splice(i,1)}}
+ for(let i=mks.length-1;i>=0;i--){const m=mks[i];m.userData.l+=dt;m.material.opacity=.8-m.userData.l/3;if(m.userData.l>2.4){hs.remove(m);m.material.dispose();mks.splice(i,1)}}
+ H.cam.fov+=((boost>0?54:40)-H.cam.fov)*dt*5;H.cam.updateProjectionMatrix();
+ const w=innerWidth<700,sh=boost>0?.25:0;H.cam.position.set(mx*5+(R()-.5)*sh,(w?9:6.5)+my*3,w?15:12.5);H.cam.lookAt(w?0:-2.6,0,0);H.r.render(hs,H.cam)}
+requestAnimationFrame(heroLoop);
+// ---------- Minigame 1: Lakeshore Rush ----------
+const G=rig($('#g'),68),gs=new T.Scene();gs.background=new T.Color(0x2a1030);gs.fog=new T.Fog(0x2a1030,35,170);lights(gs);
+const sun=new T.Mesh(new T.CircleGeometry(34,40),new T.MeshBasicMaterial({color:0xffb000,fog:false}));sun.position.set(0,14,-190);gs.add(sun);
+const road=new T.Mesh(new T.PlaneGeometry(14,420),new T.MeshToonMaterial({color:0x1b1b26}));road.rotation.x=-Math.PI/2;road.position.z=-170;gs.add(road);
+gs.add(box(.5,.15,420,0xd9f200,-7,0,-170,0),box(.5,.15,420,0xff2e8a,7,0,-170,0));
+const dashes=[];for(const x of[-3,0,3])for(let i=0;i<22;i++){const d=box(.25,.05,3,0xf3efe2,x,.05,-i*10,0);gs.add(d);dashes.push(d)}
+const PAL=[0x2b2b3a,0x3a2b4a,0xff2e8a,0xd9f200,0x00c2e0,0x2b2b3a];const blds=[];
+for(let i=0;i<34;i++){const s=i%2?1:-1,w=4+R()*4,b=box(w,1,6,PAL[i%6],s*(10+w/2+R()*4),0,-(i>>1)*14);b.scale.y=6+R()*20;b.position.y=b.scale.y/2;b.userData.s=s;gs.add(b);blds.push(b)}
+const player=makeCar(0xff2e8a);gs.add(player);const LANES=[-4.5,-1.5,1.5,4.5];
+let run=false,px=0,tx=0,sp=14,score=0,best=0,nit=0,burn=false,spawn=0,obs=[],cl=0,shake=0,lt=0,ck=0;
+try{best=+localStorage.getItem('nfsbest')||0}catch(e){}
+const hp=$('#hp');for(let i=0;i<5;i++)hp.append(document.createElement('i'));
+function pop(t,c){const d=document.createElement('div');d.className='pop';d.textContent=t;if(c)d.style.color=c;$('.hud').append(d);setTimeout(()=>d.remove(),900)}
+function reset(){obs.forEach(o=>gs.remove(o.m));obs=[];px=tx=0;score=0;nit=20;spawn=0;sp=30;shake=0}
+function start(){reset();run=true;$('#ov').hidden=true}
+$('#go').onclick=start;
+function spawnOne(){const x=LANES[R()*4|0],t=R();let m,k;
+ if(t<.2){k='nit';m=new T.Mesh(new T.CylinderGeometry(.6,.6,1.4,10),new T.MeshToonMaterial({color:0xd9f200}));ink(m);m.position.y=1}
+ else if(t<.5){k='cop';m=makeCar(0xf3efe2);m.lb=box(1.2,.25,.4,0xff0000,0,1.2,0,0);m.add(m.lb);m.rotation.y=0}
+ else{k='car';m=makeCar([0x00c2e0,0xff7a00,0xd9f200,0x7a3cff][R()*4|0])}
+ m.position.x=x;m.position.z=-200;gs.add(m);obs.push({m,k,x})}
+function over(){run=false;shake=1;best=Math.max(best,score|0);try{localStorage.setItem('nfsbest',best)}catch(e){}
+ $('#ovt').textContent='Busted';$('#ovp').textContent='Score '+(score|0)+'. Bestwert '+best+'.';$('#go').textContent='Nochmal';$('#ov').hidden=false}
+const K={};addEventListener('keydown',e=>{K[e.code]=1;if(run&&e.code=='Space')e.preventDefault()});addEventListener('keyup',e=>K[e.code]=0);
+const st=$('#stage'),setX=e=>{if(e.buttons||e.pointerType=='touch'){const r=st.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*12}};
+st.addEventListener('pointermove',setX);st.addEventListener('pointerdown',setX);
+const nt=$('#nt');nt.onpointerdown=()=>burn=true;nt.onpointerup=nt.onpointerleave=()=>burn=false;
+function gameLoop(t){let dt=Math.min((t-lt)/1000,.05);lt=t;ck+=dt;
+ const heat=Math.min(5,1+(score/400|0)),nb=run&&(K.Space||K.ShiftLeft||burn)&&nit>0;
+ if(run){if(K.ArrowLeft||K.KeyA)tx-=16*dt;if(K.ArrowRight||K.KeyD)tx+=16*dt;tx=Math.max(-5.3,Math.min(5.3,tx));
+  const base=30+heat*6;sp+=((nb?base*1.7:base)-sp)*dt*2;if(nb)nit=Math.max(0,nit-35*dt);score+=sp*dt*.4*(nb?2:1);
+  spawn-=dt;if(spawn<=0){spawnOne();spawn=Math.max(.3,1.1-heat*.14)*(30/sp)*1.4}}
+ else sp+=(14-sp)*dt;
+ const dx=tx-px;px+=dx*Math.min(1,dt*9);player.position.x=px;player.rotation.z=-dx*.04;player.rotation.y=-dx*.05;
+ for(let i=obs.length-1;i>=0;i--){const o=obs[i];o.m.position.z+=(sp-(o.k=='nit'?0:8))*dt;const z=o.m.position.z,d=Math.abs(o.m.position.x-px);
+  if(o.k=='cop'){o.m.lb.material.color.set(Math.floor(ck*8)%2?0xff0000:0x0050ff)}
+  if(run&&d<1.9&&Math.abs(z)<(o.k=='nit'?1.8:4.1)){if(o.k=='nit'){nit=Math.min(100,nit+35);pop('NITRO!','#d9f200');gs.remove(o.m);obs.splice(i,1);continue}over()}
+  else if(run&&!o.p&&z>2.2&&o.k!='nit'&&d<3.1){o.p=1;score+=50;pop('CLOSE CALL +50','#00c2e0')}
+  if(z>14){gs.remove(o.m);obs.splice(i,1)}}
+ dashes.forEach(d=>{d.position.z+=sp*dt;if(d.position.z>14)d.position.z-=220});
+ blds.forEach(b=>{b.position.z+=sp*dt;if(b.position.z>14){b.position.z-=238;b.scale.y=6+R()*20;b.position.y=b.scale.y/2;b.material.color.set(PAL[R()*6|0])}});
+ shake*=.9;G.cam.fov+=((nb?86:66+sp*.1)-G.cam.fov)*dt*4;G.cam.updateProjectionMatrix();
+ const sx=(R()-.5)*(shake*.8+(nb?.12:0));G.cam.position.set(px*.55+sx,3.8,9.5);G.cam.lookAt(px*.3,1.2,-14);
+ $('#sc').textContent=score|0;$('#nb').style.width=nit+'%';[...hp.children].forEach((p,i)=>p.className=i<heat?'on':'');
+ G.r.render(gs,G.cam);requestAnimationFrame(gameLoop)}
+requestAnimationFrame(gameLoop);
+// ---------- Story-Szene ----------
+const S=rig($('#sv'),32),ss=new T.Scene();lights(ss);S.cam.position.set(10,5,14);
+const scar=makeCar(0xff2e8a);ss.add(scar);
+const sfl=new T.Mesh(new T.CircleGeometry(90,40),new T.MeshToonMaterial({color:0x2b2b3a}));sfl.rotation.x=-Math.PI/2;ss.add(sfl);
+for(let i=0;i<26;i++){const a=i/26*6.283,r=48+R()*14,h=14+R()*34;ss.add(box(8+R()*6,h,8+R()*6,PAL[i%6],Math.cos(a)*r,h/2,Math.sin(a)*r))}
+const cops=[[-2.2,5.5],[2.2,9.5]].map(([x,z])=>{const c=makeCar(0xf3efe2);c.lb=box(1.3,.28,.5,0xff0000,0,1.25,0,0);c.add(c.lb);c.position.set(x,0,z);ss.add(c);return c});
+const brst=new T.Group();for(let i=0;i<14;i++){const c=new T.Mesh(new T.ConeGeometry(1.2,12,3),new T.MeshBasicMaterial({color:i%2?0xd9f200:0x14110f}));c.geometry.translate(0,6,0);c.rotation.z=i/14*6.283;brst.add(c)}
+brst.position.set(0,2,-4);ss.add(brst);
+const grid=[];for(let i=1;i<16;i++){const c=makeCar([0x00c2e0,0xff7a00,0xd9f200,0x7a3cff,0xf3efe2,0x14110f][i%6]);c.position.set(i%2?2.2:-2.2,0,i*2.5);ss.add(c);grid.push(c)}
+const CF=[{r:15,h:5,a:.7,s:.22,l:[0,1,0]},{r:17,h:3.4,a:0,s:0,l:[0,1,-1]},{r:12,h:2.4,a:.35,s:0,l:[0,2,-2]},{r:9,h:3,a:1,s:.5,l:[0,1,0]},{r:32,h:18,a:.55,s:.05,l:[0,0,16]}];
+const SBG=['#d9f200','#101a3a','#ff2e8a','#00c2e0','#f3efe2'],CC=[0xff2e8a,0xd9f200,0x00c2e0,0xff7a00,0xf3efe2],chs=[...document.querySelectorAll('.ch')];
+let ci=-1,sv=1,sl0=0,lastC=-1;const tp=new T.Vector3(),tl=new T.Vector3(),lk=new T.Vector3(0,1,0);
+new IntersectionObserver(e=>sv=e[0].isIntersecting).observe($('#story'));
+function pick(){const m=innerHeight*(innerWidth<800?.7:.5);chs.forEach((c,i)=>{const r=c.getBoundingClientRect();if(r.top<m&&r.bottom>m&&ci!=i){ci=i;$('.sc').style.background=SBG[i];chs.forEach((x,j)=>x.classList.toggle('on',j==i))}})}
+addEventListener('scroll',pick,{passive:true});pick();
+function storyLoop(t){requestAnimationFrame(storyLoop);if(!sv)return;t*=.001;const dt=Math.min(t-sl0,.05),q=Math.min(1,dt*2.5);sl0=t;
+ const f=CF[Math.max(ci,0)],a=f.a+t*f.s;tp.set(Math.sin(a)*f.r,f.h,Math.cos(a)*f.r);S.cam.position.lerp(tp,q);tl.set(...f.l);lk.lerp(tl,q);S.cam.lookAt(lk);
+ const pop=(o,on)=>{const s=o.scale.x+((on?1:.001)-o.scale.x)*Math.min(1,dt*7);o.scale.setScalar(s);o.visible=s>.02};
+ cops.forEach((c,i)=>{pop(c,ci==1);c.lb.material.color.set(Math.floor(t*7+i)%2?0xff0000:0x0050ff);c.position.y=Math.sin(t*9+i)*.04});
+ pop(brst,ci==2);brst.rotation.z=t*.25;grid.forEach(c=>pop(c,ci==4));
+ const cn=Math.floor(t*1.4)%5;if(ci==3){if(cn!=lastC){lastC=cn;scar.scale.setScalar(1.14)}scar.body.material.color.set(CC[cn])}else scar.body.material.color.set(0xff2e8a);
+ scar.scale.setScalar(scar.scale.x+(1-scar.scale.x)*Math.min(1,dt*8));scar.position.x+=((ci==4?-2.2:0)-scar.position.x)*q;scar.position.y=Math.sin(t*(ci==1?9:5))*.03;
+ [scar,...cops,...grid].forEach(c=>c.w.forEach(w=>w.rotateY(dt*20)));S.r.render(ss,S.cam)}
+requestAnimationFrame(storyLoop);
+[['2. Dezember 2022','Release'],['PC, PS5, Xbox Series X|S','Plattformen'],['Criterion Games','Entwickler'],['Electronic Arts','Publisher'],['Frostbite','Engine'],['Hip-Hop, A$AP Rocky dabei','Sound']].forEach(([v,l],i)=>{const d=document.createElement('div');d.className='hc';d.style.setProperty('--r',[-2,1.6,-1.2,2,-1.8,1][i]+'deg');d.innerHTML=`<b>${l}</b><h3>${v}</h3>`;$('#fl').append(d)});
+// ---------- Heat-Karten ----------
+[['Alles ruhig','Die Streife guckt nur kurz hin.'],['Aufmerksam','Erste Sirenen im Rückspiegel.'],['Verfolgung','Mehrere Wagen sind dran. Jetzt wird es eng.'],['Straßensperren','Die Stadt macht dicht.'],['Volle Jagd','Keine Gnade und kein Weg zurück.']].forEach(([n,t],i)=>{
+ const d=document.createElement('div');d.className='hc';d.style.setProperty('--r',[-2,1.5,-1,2.2,-1.8][i]+'deg');
+ d.innerHTML=`<h3>${n}</h3><div class="pips">${[0,1,2,3,4].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><b>Heat ${i+1}</b><p>${t}</p>`;$('#hl').append(d)});
+</script>
+</body>
+</html>

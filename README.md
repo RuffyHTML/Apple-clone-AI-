@@ -1,4 +1,4 @@
-# My-Stuffy-AI-
+# My-Stuffy
 -Apple clone (AI)
 -
 Still working on it (If nothing is added in 2 Days then i habe no free claude messages left or 
